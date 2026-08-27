@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<meta charset='utf-8'>
+<head>
+	<title></title>
+	<link rel="stylesheet" href="./css/style.css">
+	<link rel="icon" href="./data/favicon.ico" type="image/x-icon">
+</head>
+<body>
+	<div id='map'></div>
+	<div class="map-control-panel" id="map-control-panel">
+		<!-- 1. Layer 설정 섹션 -->
+		<section class="panel-section">
+			<div class="panel-header">
+				<h3 class="panel-title">Layer 설정</h3>
+			</div>
+			<div class="btn-stack" id="layer-btn-group">
+				<button type="button" class="panel-btn" id="btn-add-layer" data-action="add-layer">🌏 GhostSymbol Layer 생성하기</button>
+				<button type="button" class="panel-btn is-active" id="btn-toggle-korea-sig" data-action="toggle-korea-sig">🗺️ 시/군/구 경계 끄기</button>
+				<button type="button" class="panel-btn is-active" id="btn-toggle-seoul-sig" data-action="toggle-seoul-sig">🏟 행정동 경계 끄기</button>
+				<button type="button" class="panel-btn" id="btn-toggle-layer" data-action="toggle-layer">🌏 GhostSymbol Layer 끄기</button>
+				<button type="button" class="panel-btn" id="btn-toggle-building" data-action="toggle-building">🏢 Buildings Layer 끄기</button>
+				<button type="button" class="panel-btn" id="btn-toggle-attribute" data-action="toggle-attribute">🥽 속성 정보 보기</button>
+			</div>
+		</section>
+
+		<hr class="panel-divider">
+
+		<!-- 2. Object 설정 섹션 -->
+		<section class="panel-section">
+			<div class="panel-header">
+				<h3 class="panel-title">Object 설정</h3>
+				<span id="mode-status" class="mode-status">Point 모드 : OFF</span>
+			</div>
+			<div class="btn-group" id="mode-btn-group">
+				<button type="button" class="panel-btn" data-mode="POINT">Point 모드</button>
+				<button type="button" class="panel-btn" data-mode="LINE">Line 모드</button>
+				<button type="button" class="panel-btn" data-mode="POLYGON">Polygon 모드</button>
+				<button type="button" class="panel-btn is-active" data-mode="NONE">OFF</button>
+			</div>
+			<div class="btn-stack" id="object-btn-group">
+				<div class="guide-group">
+					<button type="button" class="panel-btn" id="btn-add-wolf" data-action="add-wolf">🐺 늑대 생성하기</button>
+				</div>
+			</div>
+		</section>
+	</div>
+	<!-- POI 오버레이 팝업 카드 (지도 위에 overlay로 표출) -->
+	<div id="poi-popup" class="poi-popup-card" style="display: none;">
+		<div class="poi-header">
+			<span class="poi-badge">📍 선택 위치 정보</span>
+			<button type="button" id="poi-close-btn" class="poi-close-btn">&times;</button>
+		</div>
+		<div class="poi-body">
+			<p id="poi-content-text">위치를 선택해주세요.</p>
+		</div>
+	</div>
+	<script src="./engine/XDWorldEM.js" defer></script>
+	<script src="./js/module.js" defer></script>
+	<script type="module" src="./js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+#map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 통합 메인 패널 (합성 레이어 분리 및 하드웨어 가속) */
+.map-control-panel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    width: 320px;
+    padding: 14px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    backdrop-filter: blur(4px);
+}
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+}
+
+.mode-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+}
+
+.panel-divider {
+    border: none;
+    height: 1px;
+    background-color: #e5e5e5;
+    margin: 2px 0;
+}
+
+/* 버튼 레이아웃 스타일 */
+.btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.guide-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.guide-text {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+    padding-left: 2px;
+}
+
+/* 버튼 공통 스타일 */
+.panel-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    background-color: #f8f9fa;
+    border: 1px solid #dcdcdc;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.panel-btn:hover {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+.panel-btn.is-active {
+    background-color: #007bff;
+    color: #ffffff;
+    border-color: #0056b3;
+}
+
+.btn-streetview {
+    background-color: #f1f3f5;
+    margin-top: 4px;
+}
+
+#moving {
+    display: none;
+    position: absolute;
+    z-index: 999;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.poi-popup-card {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #2b6cb0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 200px;
+    z-index: 1000;
+    font-family: sans-serif;
+}
+.poi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.poi-badge {
+    background: #ebf8ff;
+    color: #2b6cb0;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.poi-close-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #a0aec0;
+}
+.poi-body {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2d3748;
+}
+.panel-btn.active {
+    background-color: #2b6cb0;
+    color: #ffffff;
+}

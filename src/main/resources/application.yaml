@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: egis
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/map_db
+    username: postgres
+    password: 1234
+
+mybatis:
+  type-aliases-package: com.map.egis.dto
+  mapper-locations: classpath:mapper/*.xml

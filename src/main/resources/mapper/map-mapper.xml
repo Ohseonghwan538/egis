@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.map.egis.mapper.MapMapper">
+
+    <select id="findRegionInfoByPoint" resultType="RegionResponseDto">
+        SELECT 
+            b.SIDO_NM AS sidoNm,
+            b.SIGUNGU_NM AS sigunguNm,
+            b.ADM_DR_NM AS admDrNm
+        FROM korea_adm_utf8 a
+        JOIN korea_code_to_name_utf8 b 
+          ON a.adm_cd = b.ADM_DR_CD
+        WHERE ST_Contains(
+            a.geom, 
+            ST_SetSRID(ST_MakePoint(#{lon}, #{lat}), 4326)
+        )
+        LIMIT 1;
+    </select>
+
+</mapper>
