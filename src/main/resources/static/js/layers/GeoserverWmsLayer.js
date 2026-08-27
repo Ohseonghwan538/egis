@@ -1,4 +1,4 @@
-class WmsLayer {
+class GeoServerWmsLayer {
     constructor(layerId, options = {}) {
         this.layerId = layerId;
         this.layerList = null;
@@ -83,23 +83,25 @@ class WmsLayer {
     }
 }
 
-export const wmsLayerSIG = new WmsLayer("GEOSERVER_MAP_OBJECTS", {
+export const wmsLayerSIG = new GeoServerWmsLayer("GEOSERVER_MAP_OBJECTS", {
     url: "http://localhost:8085/geoserver/map/wms?",
     layer: "map:korea_sig_utf8",
     minimumLevel: 5,   // 전국 단위 미세 타일 호출을 막기 위해 최소 줌 레벨 상향
-    maximumLevel: 11,
-    parameters: {
-        styles: "korea_sig_border_green"
-    }
+    maximumLevel: 11
+    // 이미 geoserver에서 적용시킴
+    // parameters: {
+    //     styles: "korea_sig_border_red"
+    // }
 });
 
-export const wmsLayerADM = new WmsLayer("GEOSERVER_MAP_OBJECTS_seoul", {
+export const wmsLayerADM = new GeoServerWmsLayer("GEOSERVER_MAP_OBJECTS_seoul", {
     url: "http://localhost:8085/geoserver/map/wms?",
     layer: "map:korea_adm_utf8",
     minimumLevel: 12,   // 전국 단위 미세 타일 호출을 막기 위해 최소 줌 레벨 상향
-    maximumLevel: 15,
-    parameters: {
-        styles: "korea_sig_border_blue"
-    }
+    maximumLevel: 15
+    // 이미 geoserver에서 적용시킴
+    // parameters: {
+    //     styles: "korea_sig_border_blue"
+    // }
 });
 
