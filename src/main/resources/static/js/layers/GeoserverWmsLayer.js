@@ -81,6 +81,7 @@ class GeoServerWmsLayer {
             }, 150); // 150ms 딜레이 후 확정 BBOX 요청
         });
     }
+    
 }
 
 export const wmsLayerSIG = new GeoServerWmsLayer("GEOSERVER_MAP_OBJECTS", {

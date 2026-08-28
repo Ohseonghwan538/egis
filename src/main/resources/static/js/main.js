@@ -74,6 +74,7 @@ window.addEventListener("XDWorldLoaded", function () {
 
                     // 핸들러 내부의 enabled 상태를 반전시키고 결과를 받아옴 (true: OFF, false: ON)
                     const isVisibleAttributes = mapClickHandler.toggle();
+                    
 
                     // UI 텍스트 및 로그 업데이트
                     btn.innerText = isVisibleAttributes ? "🥽 속성 보기 기능 끄기" : "🥽 속성 보기 기능 켜기";

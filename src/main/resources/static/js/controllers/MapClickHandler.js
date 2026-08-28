@@ -1,3 +1,5 @@
+import { createPOI } from '../geometry/point.js';
+
 export class MapClickHandler {
     constructor(containerId = "map") {
         this.containerId = containerId;
@@ -65,7 +67,7 @@ export class MapClickHandler {
                         console.log(`클릭한 지점 -> 경도(X): ${lon}, 위도(Y): ${lat}, 고도(Z): ${alt}`);
                         
                         // 4. 백엔드 API 호출
-                        this.getFeatureInfoFromClick(lon, lat);
+                        this.getFeatureInfoFromClick(lon, lat, alt);
                     } else {
                         console.warn("[MapClickHandler] 지형 바깥이나 허공을 클릭했습니다.");
                     }
@@ -79,7 +81,7 @@ export class MapClickHandler {
     /**
      * Spring Boot 백엔드로 위/경도 전달하여 행정동 명칭 수신
      */
-    async getFeatureInfoFromClick(lon, lat) {
+    async getFeatureInfoFromClick(lon, lat, alt) {
         if (!this.enabled) return null;
 
         // Spring Boot API 서버 주소
@@ -105,6 +107,7 @@ export class MapClickHandler {
                 // 성공 시 시·군·구 명칭을 메시지로 출력
                 const { sidoNm, sigunguNm, admDrNm } = result.data;
                 console.log(`[Info] 선택한 위치: ${sidoNm} ${sigunguNm} ${admDrNm}`);
+                createPOI(lon, lat, alt, sidoNm, sigunguNm, admDrNm);
                 return result.data;
             } else {
                 console.log(`[Info] 선택된 지역의 속성 정보를 읽을 수 없습니다.`);
